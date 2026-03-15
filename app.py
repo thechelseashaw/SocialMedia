@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import time
+from typing import Optional
 
 import requests
 from dotenv import load_dotenv
@@ -212,7 +213,7 @@ def _poll_kie_task(task_id: str) -> str:
     raise TimeoutError(f"Kie.ai task {task_id} timed out after {KIE_POLL_TIMEOUT_SECONDS}s")
 
 
-def _generate_image(image_prompt: str) -> str | None:
+def _generate_image(image_prompt: str) -> Optional[str]:
     """Create a Kie.ai task and poll until completion. Returns the image URL or None on failure."""
     try:
         task_id = _create_kie_task(image_prompt)
